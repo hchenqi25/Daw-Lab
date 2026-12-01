@@ -1,0 +1,54 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 20px;
+    color: #263548;
+}
+
+header {
+    background-color: #163556;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+main {
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+h2 {
+    font-size: 22px;
+    color: #163556;
+}
+
+.libro {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #cccccc;
+    border-left: 4px solid #163556;
+    border-radius: 8px;
+}
+
+.libro h3 {
+    font-size: 18px;
+}
+
+.libro p {
+    font-size: 14px;
+    color: #555555;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+}
