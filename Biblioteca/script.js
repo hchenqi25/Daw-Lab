@@ -17,7 +17,7 @@ const libros = [
 ]
 console.log(libros)
 
-const lista =document.getElementById("lista-libros")
+const lista =document.getElementById("listaLibros")
 const contador = document.getElementById("contador")
 
 function mostrarLibros(libros) {
