@@ -4,7 +4,7 @@ from pathlib import Path
 
 app = FastAPI()
 
-Base_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent
 
 libros = [
  {
@@ -31,9 +31,9 @@ def obtener_libros():
 @app.get("/")
 def inicio():
  return FileResponse(BASE_DIR / "index.html")
-@app.get("/styles.css")
+@app.get("/style.css")
 def estilos():
- return FileResponse(BASE_DIR / "styles.css", media_type="text/css")
+ return FileResponse(BASE_DIR / "style.css", media_type="text/css")
 @app.get("/script.js")
 def javascript():
  return FileResponse(BASE_DIR / "script.js", media_type="application/javascript")
