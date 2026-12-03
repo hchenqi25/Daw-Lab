@@ -38,7 +38,7 @@ function mostrarLibros(libros) {
 mostrarLibros(libros);
 */
 
-const lista = document.getElementById("listaLibros");
+/*const lista = document.getElementById("listaLibros");
 const contador = document.getElementById("contador");
 
 function mostrarLibros(libros) {
@@ -69,3 +69,20 @@ async function cargarLibros() {
         console.error(error);
     }
 }
+
+*/
+const buscar = document.getElementById("buscar");
+let catalogo = [];
+function filtrarLibros() {
+    const texto = buscar.value.trim().toLowerCase();
+    const resultados = catalogo.filter(function (libro) {
+        return libro.titulo.toLowerCase().includes(texto);
+    });
+    mostrarLibros(resultados);
+    if (resultados.length === 0) {
+        contador.textContent = "Sin coincidencias";
+    }
+}
+buscar.addEventListener("input", filtrarLibros);
+catalogo = await respuesta.json();
+filtrarLibros();
