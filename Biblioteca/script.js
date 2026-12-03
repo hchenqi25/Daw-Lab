@@ -37,14 +37,13 @@ function mostrarLibros(libros) {
 }
 mostrarLibros(libros);
 */
-
-/*const lista = document.getElementById("listaLibros");
+const lista = document.getElementById("listaLibros");
 const contador = document.getElementById("contador");
-
 function mostrarLibros(libros) {
     lista.replaceChildren();
     libros.forEach(function (libro) {
         const articulo = document.createElement("article");
+        articulo.classList.add("libro");
         const titulo = document.createElement("h3");
         const descripcion = document.createElement("p");
         titulo.textContent = libro.titulo;
@@ -62,15 +61,14 @@ async function cargarLibros() {
         if (!respuesta.ok) {
             throw new Error("Error al cargar los libros");
         }
-        const libros = await respuesta.json();
-        mostrarLibros(libros);
+        catalogo = await respuesta.json();
+        filtrarLibros();
     } catch (error) {
         contador.textContent = "No se pudieron cargar los libros";
         console.error(error);
     }
 }
 
-*/
 const buscar = document.getElementById("buscar");
 let catalogo = [];
 function filtrarLibros() {
@@ -84,5 +82,4 @@ function filtrarLibros() {
     }
 }
 buscar.addEventListener("input", filtrarLibros);
-catalogo = await respuesta.json();
-filtrarLibros();
+cargarLibros();
