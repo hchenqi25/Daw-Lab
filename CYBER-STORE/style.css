@@ -1,0 +1,75 @@
+header {
+    text-align: center;
+    font-weight: bold;
+    background-color: #163556;
+    border-radius: 10px;
+    width: 100%;
+    padding: 10px;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    font-weight: bold;
+    background-color: #163556;
+    border-radius: 10px;
+    width: 100%;
+    padding: 10px;
+    color: white;
+    
+}
+
+.descripcion {
+    text-align: center;
+    font-weight: bold;
+    color: #163556;
+    
+}
+
+.contador {
+    font-weight: bold;
+    color: #163556;
+}
+
+.registro {
+    text-align: center;
+    padding: 10px;
+    border: 5px solid #163556;
+    border-radius: 10px;
+}
+
+.formularioRegistro {
+    padding: 10px;
+}
+
+.formularioRegistro label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    text-align: left;
+   
+}
+
+.formularioRegistro input {
+    margin-bottom: 15px;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.formularioRegistro input:hover{
+    background-color: #f0f0f0;
+}
+
+.btn-registro {
+    background-color: #163556;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px; 
+}
+
+
+
