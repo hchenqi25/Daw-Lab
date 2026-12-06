@@ -7,25 +7,31 @@
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<header class="header-registro">
-    <p>Bienvenido a nuestra tienda de software diseñado para la seguridad del sistema</p>
-    <a href="index.html">Volver a la página principal</a>
-</header>
-
 <body>
-    <div class="registro">
-        <h1>Registro de usuario</h1>
-        <form class="formularioRegistro">
-            <label  for="nombre">Nombre:</label><br>
-            <input class="input" type="text" id="nombre" name="nombre" required><br>
-            <label for="email">Correo electrónico:</label><br>
-            <input class="input" type="email" id="email" name="email" required><br>
-            <label  for="contrasena">Contraseña:</label><br>
-            <input type="password" id="contrasena" name="contrasena" required><br>
 
-            <button class="btn-registro"type="submit">Registrarse</button>
-    </div>
+    <header class="header-registro">
+        <p>Bienvenido a nuestra tienda de software diseñado para la seguridad del sistema</p>
 
+    </header>
+    <main>
+
+        <div class="menu-navegacion">
+            <button><a href="index.html">Inicio</a></button>
+        </div>
+
+        <div class="registro">
+            <h1>Registro de usuario</h1>
+            <form class="formularioRegistro">
+                <label for="nombre">Nombre:</label><br>
+                <input class="input" type="text" id="nombre" name="nombre" required><br>
+                <label for="email">Correo electrónico:</label><br>
+                <input class="input" type="email" id="email" name="email" required><br>
+                <label for="contrasena">Contraseña:</label><br>
+                <input type="password" id="contrasena" name="contrasena" required><br>
+
+                <button class="btn-registro" type="submit">Registrarse</button>
+        </div>
+    </main>
 </body>
 
 </html>
