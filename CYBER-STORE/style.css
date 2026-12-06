@@ -71,5 +71,18 @@ footer {
     margin-top: 10px; 
 }
 
+.header-registro {
+    text-align: center;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 20px;
+}
 
+.header-registro a {
+    color: white;
+    text-decoration: none;
+}
 
+.header-registro a:hover {
+    text-decoration: underline;
+}
