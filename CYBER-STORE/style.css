@@ -23,7 +23,8 @@ footer {
     text-align: center;
     font-weight: bold;
     color: #163556;
-    
+    margin-bottom: 20px;
+    margin-top: 20px;
 }
 
 .contador {
@@ -85,4 +86,40 @@ footer {
 
 .header-registro a:hover {
     text-decoration: underline;
+}
+
+
+.menu-navegacion {
+    text-align: right;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #163556;
+    font-size: 18px;
+    margin-top: 10px;
+    margin-right: 20px;
+   
+}
+
+.menu-navegacion a {
+    color:white;
+    text-decoration: none;
+  
+}
+
+.menu-navegacion button {
+    background-color: #163556;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px; 
+}
+
+.menu-navegacion button:hover {
+    background-color: #ccc;
+}
+
+.menu-navegacion a:hover {
+    text-decoration: none;
 }
