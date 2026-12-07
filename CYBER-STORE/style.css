@@ -144,7 +144,7 @@ footer {
     gap: 20px;
     margin-top: 20px;
     margin-bottom: 20px;
-    background-color: #FFFFFF;
+   
 }
 
 .articulo {
@@ -153,6 +153,7 @@ footer {
     padding: 10px;
     text-align: center;
     position: relative;
+     background-color: #FFFFFF;
 }
 
 .en-stock {
