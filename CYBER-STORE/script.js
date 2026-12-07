@@ -91,7 +91,7 @@ function mostrarArticulos(articulos) {
         tarjeta.append(estado, imagen, titulo, descripcion, precio, boton);
         lista.appendChild(tarjeta);
     });
-    contador.textContent = "Software disponible: " + articulos.length;
+    contador.textContent = "Productos disponible: " + articulos.length;
 }
 
 function filtrarArticulos() {
