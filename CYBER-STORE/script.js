@@ -91,3 +91,20 @@ function mostrarArticulos(articulos) {
     contador.textContent = "Software disponible: " + articulos.length;
 }
 mostrarArticulos(articulos);
+
+const buscar = document.getElementById("buscar")
+
+function filtrarArticulos() {
+    const texto = buscar.value.trim().toLowerCase();
+    const resultados = articulos.filter(function (articulo) {
+        return articulo.nombre.toLowerCase().includes(texto);
+    });
+    mostrarArticulos(resultados);
+    if (resultados.length === 0) {
+        contador.textContent = "Sin coincidencias";
+    }
+}
+buscar.addEventListener("input", filtrarArticulos);
+
+filtrarArticulos();
+

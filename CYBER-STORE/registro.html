@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Registro de producto</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -20,16 +21,18 @@
         </div>
 
         <div class="registro">
-            <h1>Registro de usuario</h1>
-            <form class="formularioRegistro">
+            <h1>Registro de producto</h1>
+            <form class="formularioRegistro" id="formulario">
                 <label for="nombre">Nombre:</label><br>
                 <input class="input" type="text" id="nombre" name="nombre" required><br>
-                <label for="email">Correo electrónico:</label><br>
-                <input class="input" type="email" id="email" name="email" required><br>
-                <label for="contrasena">Contraseña:</label><br>
-                <input type="password" id="contrasena" name="contrasena" required><br>
+                <label for="descripcion">Descripción:</label><br>
+                <input class="input" type="text" id="descripcion" name="descripcion" required><br>
+                <label for="precio">Precio:</label><br>
+                <input class="input" type="number" id="precio" name="precio" step="any" required><br>
 
-                <button class="btn-registro" type="submit">Registrarse</button>
+                <button class="btn-registro" type="submit">Registrar</button>
+            </form>
+            <p id="mensaje"></p>
         </div>
     </main>
 </body>
