@@ -48,10 +48,13 @@ const articulos = [
         "disponible": false
     }
 ]
-console.log(articulos)
 
 const lista = document.getElementById("listaArticulos")
 const contador = document.getElementById("contador")
+const buscar = document.getElementById("buscar")
+const formulario = document.getElementById("formulario")
+const mensaje = document.getElementById("mensaje")
+const resultado = document.getElementById("resultado")
 
 function mostrarArticulos(articulos) {
     lista.replaceChildren();
@@ -88,11 +91,8 @@ function mostrarArticulos(articulos) {
         tarjeta.append(estado, imagen, titulo, descripcion, precio, boton);
         lista.appendChild(tarjeta);
     });
-    contador.textContent = "Productos disponibles: " + articulos.length;
+    contador.textContent = "Software disponible: " + articulos.length;
 }
-mostrarArticulos(articulos);
-
-const buscar = document.getElementById("buscar")
 
 function filtrarArticulos() {
     const texto = buscar.value.trim().toLowerCase();
@@ -104,7 +104,44 @@ function filtrarArticulos() {
         contador.textContent = "Sin coincidencias";
     }
 }
-buscar.addEventListener("input", filtrarArticulos);
 
-filtrarArticulos();
+if (lista) {
+    buscar.addEventListener("input", filtrarArticulos);
+    filtrarArticulos();
+}
 
+if (formulario) {
+    formulario.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+
+        const nombre = document.getElementById("nombre").value.trim();
+        const descripcion = document.getElementById("descripcion").value.trim();
+        const precioTexto = document.getElementById("precio").value.trim();
+        const precio = Number(precioTexto);
+
+        if (nombre === "" || descripcion === "" || precioTexto === "" || isNaN(precio)) {
+            mensaje.textContent = "Todos los campos son obligatorios y el precio debe ser numérico.";
+            resultado.replaceChildren();
+            return;
+        }
+
+        mensaje.textContent = "Datos recibidos:";
+
+        const tarjeta = document.createElement("div");
+        tarjeta.classList.add("articulo");
+
+        const titulo = document.createElement("h2");
+        const descripcionTarjeta = document.createElement("p");
+        const precioTarjeta = document.createElement("p");
+
+        titulo.textContent = nombre;
+        descripcionTarjeta.textContent = descripcion;
+        precioTarjeta.classList.add("precio");
+        precioTarjeta.textContent = "Precio: " + precio + " €";
+
+        tarjeta.append(titulo, descripcionTarjeta, precioTarjeta);
+        resultado.replaceChildren(tarjeta);
+
+        formulario.reset();
+    });
+}
