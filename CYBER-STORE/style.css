@@ -1,3 +1,7 @@
+body {
+    background-color: #EFF6FF;
+}
+
 header {
     text-align: center;
     font-weight: bold;
@@ -140,6 +144,7 @@ footer {
     gap: 20px;
     margin-top: 20px;
     margin-bottom: 20px;
+    background-color: #FFFFFF;
 }
 
 .articulo {
@@ -192,10 +197,10 @@ footer {
 }
 
 .imagen-articulo {
-  width: 100%;
+    width: 100%;
     height: 220px;
-    aspect-ratio: 4 / 3;   
-    object-fit: contain;  
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
     display: block;
 }
 
@@ -203,33 +208,33 @@ footer {
     text-align: center;
     max-width: 550px;
     margin: 0 auto;
-    
+
 }
 
 #buscar {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px 14px;
-  font-size: 16px;
-  font-family: inherit;
-  color: #222;
-  background-color: #fff;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #222;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 #buscar::placeholder {
-  color: #888;
-  text-align: center;
+    color: #888;
+    text-align: center;
 }
 
 #buscar:hover {
-  border-color: #999;
+    border-color: #999;
 }
 
 #buscar:focus {
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
 }
