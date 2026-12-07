@@ -185,3 +185,11 @@ footer {
 .articulo:hover {
     background-color: #f0f0f0;
 }
+
+.imagen-articulo {
+  width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;   
+    object-fit: contain;  
+    display: block;
+}
