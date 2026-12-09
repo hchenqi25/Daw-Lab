@@ -1,5 +1,9 @@
 body {
+    width: 90%;
     background-color: #EFF6FF;
+    padding: 30px;
+    margin: 0 auto;
+    
 }
 
 header {
