@@ -22,7 +22,7 @@ async function cargarLibros() {
         console.log("Error al cargar los libros");
         return;
     }
-    const datos = respuesta.json();
+    const datos = await respuesta.json();
     libros = datos.libro;
     mostrarLibros(libros);
 }
