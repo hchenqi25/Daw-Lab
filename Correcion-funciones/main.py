@@ -19,6 +19,13 @@ def inicio():
 def javascript():
     return FileResponse(BASE_DIR / "script.js")
 
-@app.get("/libro")
+"""Faltaba la s en libro """
+@app.get("/libros")
 def obtener_libros():
     return {"libros": libros}
+
+
+"""Escribo la funcion para que agarre los estilos del css y los muestre en la pagina web"""
+@app.get("/styles.css")
+def estilos():
+    return FileResponse(BASE_DIR / "styles.css")
