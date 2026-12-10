@@ -1,3 +1,4 @@
+/* ANTIGUO: array local, ahora los datos vienen del servidor
 const articulos = [
     {
         "id": 1,
@@ -48,6 +49,10 @@ const articulos = [
         "disponible": false
     }
 ]
+*/
+
+// NUEVO: empieza vacío y se rellena con fetch
+let articulos = [];
 
 const lista = document.getElementById("listaArticulos")
 const contador = document.getElementById("contador")
@@ -55,6 +60,22 @@ const buscar = document.getElementById("buscar")
 const formulario = document.getElementById("formulario")
 const mensaje = document.getElementById("mensaje")
 const resultado = document.getElementById("resultado")
+
+// NUEVO: pide los productos al servidor
+async function cargarArticulos() {
+    try {
+        contador.textContent = "Cargando productos...";
+        const respuesta = await fetch("/productos");
+        if (!respuesta.ok) {
+            throw new Error("Error al cargar los productos");
+        }
+        articulos = await respuesta.json();
+        filtrarArticulos();
+    } catch (error) {
+        contador.textContent = "No se pudieron cargar los productos";
+        console.error(error);
+    }
+}
 
 function mostrarArticulos(articulos) {
     lista.replaceChildren();
@@ -107,7 +128,8 @@ function filtrarArticulos() {
 
 if (lista) {
     buscar.addEventListener("input", filtrarArticulos);
-    filtrarArticulos();
+    // filtrarArticulos();   // ANTIGUO
+    cargarArticulos();       // NUEVO
 }
 
 if (formulario) {
