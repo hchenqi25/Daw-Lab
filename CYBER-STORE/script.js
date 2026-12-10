@@ -50,10 +50,9 @@ const articulos = [
     }
 ]
 */
-
-// NUEVO: empieza vacío y se rellena con fetch
+//Array vacio para que se llene con los datos del servidor mediante fetch
 let articulos = [];
-
+//Agarra los elementos con el id de la pagina html
 const lista = document.getElementById("listaArticulos")
 const contador = document.getElementById("contador")
 const buscar = document.getElementById("buscar")
@@ -61,7 +60,7 @@ const formulario = document.getElementById("formulario")
 const mensaje = document.getElementById("mensaje")
 const resultado = document.getElementById("resultado")
 
-// NUEVO: pide los productos al servidor
+//Funcion la cual crea la peticion al servidor para que traiga al html los articulos y los muestre en la pagina
 async function cargarArticulos() {
     try {
         contador.textContent = "Cargando productos...";
@@ -76,7 +75,7 @@ async function cargarArticulos() {
         console.error(error);
     }
 }
-
+//Creacion de las tarjetas de los articulos del DOM
 function mostrarArticulos(articulos) {
     lista.replaceChildren();
     articulos.forEach(function (articulo) {
@@ -115,6 +114,8 @@ function mostrarArticulos(articulos) {
     contador.textContent = "Productos disponible: " + articulos.length;
 }
 
+
+//Filtra los productos sin tener en cuenta mayusculas o minusculas
 function filtrarArticulos() {
     const texto = buscar.value.trim().toLowerCase();
     const resultados = articulos.filter(function (articulo) {
@@ -126,15 +127,18 @@ function filtrarArticulos() {
     }
 }
 
+//Si existe ese articulo en el catalogo, se ejecuta la funcion de filtrar y cargar los articulos
 if (lista) {
     buscar.addEventListener("input", filtrarArticulos);
-    // filtrarArticulos();   // ANTIGUO
-    cargarArticulos();       // NUEVO
+    cargarArticulos();       
 }
 
+
+
+//Si en esta pagina hay formulario prepaaro para que se ejecute la funcion de enviar los datos del formulario y crear la tarjeta con los datos ingresados
 if (formulario) {
     formulario.addEventListener("submit", function (evento) {
-        evento.preventDefault();
+        evento.preventDefault(); // Evita que se recargue la página al enviar el formulario
 
         const nombre = document.getElementById("nombre").value.trim();
         const descripcion = document.getElementById("descripcion").value.trim();
