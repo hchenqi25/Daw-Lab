@@ -6,7 +6,7 @@
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pathlib import Path
-
+from pydantic import BaseModel, Field
 # 02. Definir base con Path(__file__).resolve().parent.
 Base_DIR = Path(__file__).resolve().parent
 
@@ -18,6 +18,11 @@ app = FastAPI()
 # Atributos: id, titulo, autor, todos str y en minúsculas.
 # Después añadir Field a la importación y min_length=1 a cada campo.
 # En el primer ensayo (POST fijo) no crear aún la clase.
+
+class libro(BaseModel):
+    id: str 
+    titulo: str 
+    autor: str
 
 
 # 05. Lista de libros ya preparada. No cambiar las claves ni los valores.
@@ -31,7 +36,9 @@ libros = [
 # 06. GET /libros: definir obtener_libros sin parámetros.
 # Devuelve un diccionario con clave "Libros" y valor libros.
 # Prueba: http://127.0.0.1:8001/libros
-
+@app.get("/libros")
+def obtener_libros():
+    return {"Libros": libros}
 
 # 07. POST /libros: definir registrar_libro.
 # Primero sin parámetros: append de un diccionario con id "4",
