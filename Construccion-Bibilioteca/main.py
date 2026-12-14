@@ -3,13 +3,15 @@
 
 # 01. Importar FastAPI, FileResponse y Path.
 # FastAPI: framework. FileResponse: archivos. Path: rutas de archivos.
-
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from pathlib import Path
 
 # 02. Definir base con Path(__file__).resolve().parent.
-
+Base_DIR = Path(__file__).resolve().parent
 
 # 03. Crear la aplicación llamada app con FastAPI().
-
+app = FastAPI()
 
 # 04. Crear la clase Libro después de app (al llegar al POST dinámico).
 # Importar BaseModel desde pydantic en el paso 01 cuando corresponda.
