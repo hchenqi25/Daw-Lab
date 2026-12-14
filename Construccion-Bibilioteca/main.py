@@ -55,11 +55,27 @@ def obtener_libros():
 # - Si no hay errores, añadir el diccionario y devolver {"Libros": libros}.
 # Probar en /docs antes de conectar JavaScript.
 # Los mensajes manuales tienen HTTP 200; Field y campos ausentes, HTTP 422.
-
+@app.post("/libros")
+def registrar_libro(nuevo_libro: libro):
+    libros.append({
+        "id": nuevo_libro.id,
+        "Titulo": nuevo_libro.titulo,
+        "Autor": nuevo_libro.autor
+    })
+    return {"Libros": libros}
 
 # 08. GET /: definir inicio y devolver index.html con FileResponse(base / ...).
+@app.get("/")
+def inicio():
+    return FileResponse(Base_DIR / "index.html")
 # 09. GET /styles.css: definir estilos y devolver styles.css.
+@app.get("/styles.css")
+def estilos():
+    return FileResponse(Base_DIR / "styles.css")
 # 10. GET /script.js: definir javascript y devolver script.js.
+@app.get("/script.js")
+def javascript():
+    return FileResponse(Base_DIR / "script.js")
 # Los tres archivos están en la misma carpeta que main.py.
 # Abrir http://127.0.0.1:8001/ y probar catálogo y búsqueda.
 # Después completar únicamente el submit de script.js.
