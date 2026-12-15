@@ -13,7 +13,13 @@ function mostrarLibros(libros) {
         const descripcion = document.createElement("p");
         titulo.textContent = libro.Titulo;
         descripcion.textContent = libro.Autor;
-        articulo.append(titulo, descripcion);
+        const botonEditar = document.createElement("button");
+        botonEditar.textContent = "Editar";
+        botonEditar.classList.add("btn-editar");
+        const botonEliminar = document.createElement("button");
+        botonEliminar.textContent = "Eliminar";
+        botonEliminar.classList.add("btn-eliminar");
+        articulo.append(titulo, descripcion, botonEditar, botonEliminar);
         lista.appendChild(articulo);
     });
     contador.textContent = "Libros disponibles: " + libros.length;
