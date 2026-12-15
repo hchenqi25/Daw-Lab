@@ -23,7 +23,7 @@ buscador.addEventListener("input", function () {
     const texto = buscador.value.toLowerCase();
     const filtrados = libros.filter(function (libro) {
         return libro.Titulo.toLowerCase().includes(texto) ||
-               libro.Autor.toLowerCase().includes(texto);
+            libro.Autor.toLowerCase().includes(texto);
     });
     mostrarLibros(filtrados);
 });
@@ -48,36 +48,76 @@ cargarLibros();
 // ÚNICA PARTE DE JAVASCRIPT QUE VAMOS A COMPLETAR EN CLASE.
 const formulario = document.getElementById("formulario");
 
-formulario.addEventListener("submit", async function(evento) {
+formulario.addEventListener("submit", async function (evento) {
     evento.preventDefault();
 
     // 01. Recoger los datos del formulario.
     // Declara tres constantes: id, titulo y autor.
     // IDs del HTML: "id", "titulo", "autor".
     // Recuerda document.getElementById(...) y .value.
+    const id = document.getElementById("id").value;
+    const titulo = document.getElementById("titulo").value;
+    const autor = document.getElementById("autor").value;
 
 
     // 02. Agrupar los datos en un objeto JavaScript llamado nuevo_libro.
     // Propiedades: id, titulo, autor (en minúsculas, como la clase Libro).
     // Cada propiedad debe recibir la variable del paso 01, sin comillas.
 
-
+    const nuevo_libro = {
+        id: id,
+        titulo: titulo,
+        autor: autor
+    }
     // 03. Realizar el fetch con POST y guardar el resultado en respuesta.
     // Recuerda await y ruta relativa "/libros".
     // Opciones: method "POST", headers con "Content-Type": "application/json",
     // body con JSON.stringify(nuevo_libro).
+
+    const respuesta = await fetch("/libros", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(nuevo_libro) //Lo interpleta como en JAVA
+
+    });
 
 
     // 04. Recibir la respuesta del backend.
     // Declara datos y convierte respuesta a JSON con await y .json().
     // No hagas un segundo fetch.
 
+    const datos = await respuesta.json();
+
 
     // 05. Comprobar el resultado y actualizar el catálogo.
+
     // Si !respuesta.ok, mostrar un mensaje de error con alert y salir (return).
+
+    if (!respuesta.ok) {
+        alert("Error al registrar el libro")
+        return;
+    }
     // Si datos.mensaje existe, mostrarlo con alert y salir (return).
+
+    if (datos.mensaje) {
+        alert(datos.mensaje);
+        return;
+    }
+
     // Si todo está bien: guardar datos.Libros en la variable global libros,
+    libros = datos.Libros;
+
+
     // limpiar el buscador y llamar a mostrarLibros(libros).
+
+    buscador.value = "";
+    mostrarLibros(libros);
+
     // Opcional: limpiar el formulario con formulario.reset().
+
+    formulario.reset();
+
 
 });

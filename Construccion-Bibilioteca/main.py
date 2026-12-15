@@ -57,6 +57,11 @@ def obtener_libros():
 # Los mensajes manuales tienen HTTP 200; Field y campos ausentes, HTTP 422.
 @app.post("/libros")
 def registrar_libro(nuevo_libro: libro):
+    for l in libros:
+        if l["id"] == nuevo_libro.id:
+            return {"mensaje": "Ya existe un libro con ese id"}
+        if l["Titulo"].lower() == nuevo_libro.titulo.lower():
+            return {"mensaje": "Ya existe un libro con ese título"}
     libros.append({
         "id": nuevo_libro.id,
         "Titulo": nuevo_libro.titulo,
