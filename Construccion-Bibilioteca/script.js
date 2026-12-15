@@ -13,9 +13,13 @@ function mostrarLibros(libros) {
         const descripcion = document.createElement("p");
         titulo.textContent = libro.Titulo;
         descripcion.textContent = libro.Autor;
+      
+        //Boton de editar
         const botonEditar = document.createElement("button");
         botonEditar.textContent = "Editar";
         botonEditar.classList.add("btn-editar");
+
+        //Boton de eliminar
         const botonEliminar = document.createElement("button");
         botonEliminar.textContent = "Eliminar";
         botonEliminar.classList.add("btn-eliminar");
