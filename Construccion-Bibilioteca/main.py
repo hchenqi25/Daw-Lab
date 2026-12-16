@@ -84,3 +84,36 @@ def javascript():
 # Los tres archivos están en la misma carpeta que main.py.
 # Abrir http://127.0.0.1:8001/ y probar catálogo y búsqueda.
 # Después completar únicamente el submit de script.js.
+
+
+#11 DELETE /libros/{id}: Eliminar un libro.
+
+@app.delete("/libros/{id}")
+def eliminar_libro(id: str):
+    for libro in libros:
+        if(libro["id"] == id):
+            libros.remove(libro)
+            return {"Libros": libros}
+    return {"mensaje": "Libro no encontrado"}
+
+
+
+#12 PUT /libros/{id}: Modificar un libro.
+
+@app.put("/libros/{id}")
+def modificar_libro(id: str, nuevo_libro: libro):
+    if nuevo_libro.id != id:
+        return {"mensaje": "El ID del libro no coincide con el ID de la ruta"}
+    
+    if nuevo_libro.titulo.strip() =="":
+        return {"mensaje": "El título no puede estar vacío"}
+    
+    if nuevo_libro.autor.strip() =="":
+        return {"mensaje": "El autor no puede estar vacío"}
+
+    for libro in libros:
+        if libro["id"] == id:
+            libro["Titulo"] = nuevo_libro.titulo
+            libro["Autor"] = nuevo_libro.autor
+        return {"Libros": libros}
+    return {"mensaje": "Libro no encontrado"}

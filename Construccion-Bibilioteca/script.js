@@ -23,8 +23,16 @@ function mostrarLibros(libros) {
         const botonEliminar = document.createElement("button");
         botonEliminar.textContent = "Eliminar";
         botonEliminar.classList.add("btn-eliminar");
+
+        //12 Evento boton eliminar
+        botonEliminar.addEventListener("click", function () {
+        eliminarLibro(libro.id);
+        });
+
         articulo.append(titulo, descripcion, botonEditar, botonEliminar);
         lista.appendChild(articulo);
+
+        
     });
     contador.textContent = "Libros disponibles: " + libros.length;
 }
@@ -131,3 +139,30 @@ formulario.addEventListener("submit", async function (evento) {
 
 
 });
+
+
+
+
+//13 DELETE Funcion para eliminar un libro
+async function eliminarLibro(id){
+    if(!confirm("¿Estás seguro de eliminar este libro?")) {
+        return;
+    }
+    //Encode me da la informacion de enrutamiento
+    const respuesta = await fetch("/libros/" + encodeURIComponent(id), {method: "DELETE"});
+
+    const datos = await respuesta.json();
+
+    if(!respuesta.ok){
+        alert("Error al eliminar el libro");
+        return;
+    }
+
+    if(datos.mensaje){
+        alert(datos.mensaje);
+        return;
+    }
+    libros = datos.Libros;
+    buscador.value = "";
+    mostrarLibros(libros);
+}
