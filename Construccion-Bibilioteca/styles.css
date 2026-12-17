@@ -170,3 +170,8 @@ button {
 }
 
 
+#formulario input:invalid {
+    border-color: red;
+    background-color: #fdecea;
+
+}
