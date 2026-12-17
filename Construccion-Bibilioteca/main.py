@@ -115,5 +115,5 @@ def modificar_libro(id: str, nuevo_libro: libro):
         if libro["id"] == id:
             libro["Titulo"] = nuevo_libro.titulo
             libro["Autor"] = nuevo_libro.autor
-        return {"Libros": libros}
+            return {"Libros": libros}
     return {"mensaje": "Libro no encontrado"}

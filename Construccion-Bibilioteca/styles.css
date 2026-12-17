@@ -4,17 +4,50 @@
 
 
 body {
-  font-family: Arial;
-  background-color: lightblue;
-  margin: 20px;
-  
-  
+    font-family: Arial;
+    background-color: lightblue;
+    margin: 20px;
+
+
 }
+
 header {
-    background-color:#163556 ;
+    background-color: #163556;
     color: white;
     padding: 20px;
+    text-align: center;
+    font-weight: bold;
 }
+
+#buscador {
+    margin-top: 10px;
+    padding: 8px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+
+    
+}
+
+#buscador:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+section {
+    margin:0 auto;
+}
+
+section #buscador {
+    display: block;
+    margin: 0 auto 20px auto;
+    width: 80%;
+}
+
+
+
 /* ==========================================
    CONTENIDO PRINCIPAL
    ========================================== */
@@ -27,32 +60,113 @@ main {
 }
 
 /* Catálogo y formulario */
-#catalogo { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
-.libro { background: #f0f8fa; border: 1px solid #b7d7df; border-radius: 6px; padding: 12px; min-width: 150px; }
-.libro h3 { margin: 0 0 8px; }
-.libro p { margin: 0; }
-#formulario { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-input { padding: 6px; }
-button { padding: 6px 12px; cursor: pointer; }
+#catalogo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 14px 0;
+    
+}
+
+.libro {
+    background: #f0f8fa;
+    border: 1px solid #b7d7df;
+    border-radius: 6px;
+    padding: 12px;
+    min-width: 150px;
+}
+
+.libro h3 {
+    margin: 0 0 8px;
+}
+
+.libro p {
+    margin: 0;
+}
+
+#formulario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+input {
+    padding: 6px;
+}
+
+button {
+    padding: 6px 12px;
+    cursor: pointer;
+}
 
 /* ==========================================
    BOTONES
    ========================================== */
 
 .btn-editar {
-    background-color: #4CAF50; /* Verde */
+    background-color: #4CAF50;
     color: white;
     border: none;
     padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+
+.btn-editar:hover {
+    background-color: gray;
+}
+
+.btn-eliminar {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-left: 5px;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+
+
+.btn-eliminar:hover {
+    background-color: gray;
+}
+
+#formulario button {
+    background-color: #008CBA;
+    color: white;
+    border: none;
+    padding: 8px 16px;
     cursor: pointer;
     border-radius: 4px;
 }
 
-.btn-eliminar {
-    background-color: #f44336; /* Rojo */
-    color: white;
-    border: none;
-    padding: 5px 10px;
-    cursor: pointer;
+#formulario button:hover {
+    background-color: gray;
+}
+
+#formulario input[type="text"] {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
     border-radius: 4px;
 }
+
+#formulario input[type="number"] {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#formulario input{
+    font-family: Comic Sans MS, Comic Sans, cursive, Arial, sans-serif;
+    font-size: 14px;
+}
+
+

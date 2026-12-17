@@ -13,26 +13,33 @@ function mostrarLibros(libros) {
         const descripcion = document.createElement("p");
         titulo.textContent = libro.Titulo;
         descripcion.textContent = libro.Autor;
-      
+
         //Boton de editar
         const botonEditar = document.createElement("button");
         botonEditar.textContent = "Editar";
         botonEditar.classList.add("btn-editar");
+
+       
 
         //Boton de eliminar
         const botonEliminar = document.createElement("button");
         botonEliminar.textContent = "Eliminar";
         botonEliminar.classList.add("btn-eliminar");
 
+         //11 Evento boton editar
+        botonEditar.addEventListener("click", function () {
+            editarLibro(libro);
+        });
+
         //12 Evento boton eliminar
         botonEliminar.addEventListener("click", function () {
-        eliminarLibro(libro.id);
+            eliminarLibro(libro.id);
         });
 
         articulo.append(titulo, descripcion, botonEditar, botonEliminar);
         lista.appendChild(articulo);
 
-        
+
     });
     contador.textContent = "Libros disponibles: " + libros.length;
 }
@@ -144,21 +151,61 @@ formulario.addEventListener("submit", async function (evento) {
 
 
 //13 DELETE Funcion para eliminar un libro
-async function eliminarLibro(id){
-    if(!confirm("¿Estás seguro de eliminar este libro?")) {
+async function eliminarLibro(id) {
+    if (!confirm("¿Estás seguro de eliminar este libro?")) {
         return;
     }
     //Encode me da la informacion de enrutamiento
-    const respuesta = await fetch("/libros/" + encodeURIComponent(id), {method: "DELETE"});
+    const respuesta = await fetch("/libros/" + encodeURIComponent(id), { method: "DELETE" });
 
     const datos = await respuesta.json();
 
-    if(!respuesta.ok){
+    if (!respuesta.ok) {
         alert("Error al eliminar el libro");
         return;
     }
 
-    if(datos.mensaje){
+    if (datos.mensaje) {
+        alert(datos.mensaje);
+        return;
+    }
+    libros = datos.Libros;
+    buscador.value = "";
+    mostrarLibros(libros);
+}
+
+//14 PUT Funcion para editar un libro
+//PUT Funcion para editar un libro
+async function editarLibro(libro) {
+    const nuevoTitulo = prompt("Nuevo título:", libro.Titulo);
+    if (nuevoTitulo === null) {
+        return;
+    }
+    const nuevoAutor = prompt("Nuevo autor:", libro.Autor);
+    if (nuevoAutor === null) {
+        return;
+    }
+
+    const respuesta = await fetch("/libros/" + encodeURIComponent(libro.id), {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            id: libro.id,
+            titulo: nuevoTitulo,
+            autor: nuevoAutor
+        })
+    });
+
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+        alert("Error al editar el libro");
+        return;
+    }
+
+    if (datos.mensaje) {
         alert(datos.mensaje);
         return;
     }
