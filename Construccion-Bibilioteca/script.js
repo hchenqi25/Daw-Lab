@@ -17,7 +17,7 @@ function mostrarLibros(libros) {
         //Boton de editar
         const botonEditar = document.createElement("button");
         botonEditar.textContent = "Editar";
-        botonEditar.classList.add("btn-editar");
+        botonEditar.classList.add("btn-editar"); // Agregar clase para estilos
 
        
 
@@ -28,35 +28,36 @@ function mostrarLibros(libros) {
 
          //11 Evento boton editar
         botonEditar.addEventListener("click", function () {
-            editarLibro(libro);
+            editarLibro(libro); //Al hacer click, ejecuta la funcion de editarLibro LINEA 177
+            //No recibe el id debido a que la funcion editarLibro recibe el objeto libro completo, no solo el id.
         });
 
         //12 Evento boton eliminar
         botonEliminar.addEventListener("click", function () {
-            eliminarLibro(libro.id);
+            eliminarLibro(libro.id); //Recibe el id del libro a eliminar, ya que la funcion eliminarLibro solo necesita el id para eliminarlo y no necesita el resto de la informacion.
         });
 
-        articulo.append(titulo, descripcion, botonEditar, botonEliminar);
+        articulo.append(titulo, descripcion, botonEditar, botonEliminar); //Muestra los botones y el contenido del catalogo junto a los botones de editar y eliminar.
         lista.appendChild(articulo);
 
 
     });
     contador.textContent = "Libros disponibles: " + libros.length;
 }
-
+// 10. Evento input del buscador
 buscador.addEventListener("input", function () {
-    const texto = buscador.value.toLowerCase();
-    const filtrados = libros.filter(function (libro) {
+    const texto = buscador.value.toLowerCase(); // Convertir a minúsculas para búsqueda insensible a mayúsculas
+    const filtrados = libros.filter(function (libro) { // Filtrar libros por título o autor
         return libro.Titulo.toLowerCase().includes(texto) ||
             libro.Autor.toLowerCase().includes(texto);
     });
     mostrarLibros(filtrados);
 });
 
-async function cargarLibros() {
+async function cargarLibros() { //Trae los libros del backend y los muestra en el catalogo.
     try {
         contador.textContent = "Cargando libros...";
-        const respuesta = await fetch("/libros");
+        const respuesta = await fetch("/libros"); //Await espera a que se resuelva la promesa de fetch, que es una llamada al backend para obtener los libros.
         if (!respuesta.ok) {
             throw new Error("HTTP " + respuesta.status);
         }
@@ -71,7 +72,7 @@ async function cargarLibros() {
 cargarLibros();
 
 // ÚNICA PARTE DE JAVASCRIPT QUE VAMOS A COMPLETAR EN CLASE.
-const formulario = document.getElementById("formulario");
+const formulario = document.getElementById("formulario"); 
 
 formulario.addEventListener("submit", async function (evento) {
     evento.preventDefault();
@@ -151,7 +152,7 @@ formulario.addEventListener("submit", async function (evento) {
 
 
 //13 DELETE Funcion para eliminar un libro
-async function eliminarLibro(id) {
+async function eliminarLibro(id) { //Recibe el id del libro a eliminar, ya que la funcion eliminarLibro solo necesita el id para eliminarlo y no necesita el resto de la informacion.
     if (!confirm("¿Estás seguro de eliminar este libro?")) {
         return;
     }
@@ -176,7 +177,7 @@ async function eliminarLibro(id) {
 
 //14 PUT Funcion para editar un libro
 //PUT Funcion para editar un libro
-async function editarLibro(libro) {
+async function editarLibro(libro) { //Recibe el objeto libro completo, no solo el id.
     const nuevoTitulo = prompt("Nuevo título:", libro.Titulo);
     if (nuevoTitulo === null) {
         return;
@@ -186,7 +187,7 @@ async function editarLibro(libro) {
         return;
     }
 
-    const respuesta = await fetch("/libros/" + encodeURIComponent(libro.id), {
+    const respuesta = await fetch("/libros/" + encodeURIComponent(libro.id), { //Recibe el id del libro a editar, ya que la funcion editarLibro solo necesita el id para editarlo y no necesita el resto de la informacion.
         method: "PUT",
         headers: {
             "Content-Type": "application/json"
